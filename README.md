@@ -1,2 +1,2 @@
 # Minecraft-Studios
-Miecraft Hub - Client Area
+Minecraft Hub - Client Area
