@@ -9,73 +9,76 @@
 <style>
 *{box-sizing:border-box}
 body{margin:0;background:#101522;color:#fff;font-family:Arial,sans-serif}
-header{background:#192235;padding:18px 5%;display:flex;justify-content:space-between;align-items:center;gap:15px;flex-wrap:wrap;border-bottom:2px solid #d5a928}
-.logo{font-size:21px;font-weight:bold;color:#f5c542}
-nav{display:flex;gap:15px;align-items:center;flex-wrap:wrap}
-a{color:#fff;text-decoration:none}
-nav a:not(.btn):hover{color:#f5c542}
-.btn{display:inline-block;background:#d5a928;color:#111;padding:11px 15px;border-radius:8px;font-weight:bold;border:0;cursor:pointer}
-.btn:hover{background:#f5c542}
-.hero{text-align:center;padding:75px 20px;background:linear-gradient(135deg,#192235,#263b55)}
-.hero h1{font-size:38px;color:#f5c542}
-.hero p{color:#d1d8e5;font-size:17px}
-section{padding:45px 7%;text-align:center}
-h2{color:#f5c542}
-.cards{display:flex;justify-content:center;gap:18px;flex-wrap:wrap}
-.card{background:#1b2639;padding:25px;border-radius:13px;width:250px}
-.card h3{color:#f5c542}
-.review{background:#1b2639;padding:18px;margin:12px auto;border-radius:10px;max-width:550px;text-align:left;overflow-wrap:anywhere}
-.review strong{color:#f5c542}
-.reply{background:#26344a;padding:12px;margin-top:12px;border-radius:8px}
-footer{text-align:center;padding:25px;background:#192235;color:#aab4c5}
-@media(max-width:600px){
- header{justify-content:center}
- nav{justify-content:center}
- .hero h1{font-size:30px}
-}
+header{background:#192235;padding:18px 5%;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:15px}
+.logo{font-size:23px;font-weight:bold;color:#f5c45e}
+nav{display:flex;gap:16px;flex-wrap:wrap;align-items:center}
+a{color:inherit;text-decoration:none}
+nav a:hover{color:#f5c45e}
+.btn{display:inline-block;background:#e8b94f;color:#151515;padding:11px 17px;border-radius:8px;font-weight:bold;border:0;cursor:pointer}
+.btn.secondary{background:#29364d;color:white}
+.hero{text-align:center;padding:75px 20px;background:linear-gradient(135deg,#192235,#101522)}
+.hero h1{font-size:40px;margin:0 0 15px}
+.hero p{color:#c1cada;line-height:1.6}
+section{padding:45px 6%;max-width:1100px;margin:auto}
+h2{text-align:center;color:#f5c45e;margin-bottom:28px}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:18px}
+.card{background:#192235;padding:24px;border-radius:13px;border:1px solid #29364d}
+.card h3{color:#f5c45e}
+.card p{color:#c1cada;line-height:1.5}
+.actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:18px}
+.review{background:#192235;padding:20px;border-radius:12px;margin:15px 0;border:1px solid #29364d}
+.review h3{margin:0 0 8px;color:#f5c45e;overflow-wrap:anywhere}
+.stars{color:#ffc84d;font-size:19px}
+.review p{color:#d1d8e5;white-space:pre-wrap;overflow-wrap:anywhere}
+.reply{border-left:3px solid #e8b94f;margin:14px 0 0 10px;padding:10px 14px;background:#222e42;border-radius:5px}
+.reply strong{color:#f5c45e}
+.muted{color:#aab5c8;text-align:center}
+footer{text-align:center;padding:25px;background:#192235;color:#aab5c8}
 </style>
 </head>
 
 <body>
 
 <header>
-<div class="logo">⛏ MINECRAFT STUDIOS</div>
+<div class="logo">Minecraft Studios</div>
 <nav>
 <a href="#home">Home</a>
 <a href="#servizi">Servizi</a>
 <a href="#recensioni">Recensioni</a>
-<a class="btn" href="https://discord.gg/vCQdf3wacC" target="_blank">💬 Discord</a>
-<a class="btn" href="https://discord.com/channels/1577720650817216587/1586113475179188446/1586114129364652104" target="_blank">🎫 Apri ticket</a>
+<a href="https://discord.gg/vCQdf3wacC" class="btn secondary">Discord</a>
+<a href="https://discord.com/channels/1577720650817216587/1586113475179188446/1586114129364652104" class="btn">Ticket</a>
 </nav>
 </header>
 
-<main>
-
 <div class="hero" id="home">
-<h1>MINECRAFT STUDIOS</h1>
-<p>Creatività, progetti e servizi per la community Minecraft.</p>
+<h1>Minecraft Studios</h1>
+<p>Creatività, programmazione e servizi per il tuo server Minecraft.</p>
+<div class="actions" style="justify-content:center">
 <a class="btn" href="#servizi">Scopri i servizi</a>
+<a class="btn secondary" href="https://discord.com/channels/1577720650817216587/1586113475179188446/1586114129364652104">Apri un ticket</a>
+</div>
 </div>
 
 <section id="servizi">
-<h2>🛠️ I nostri servizi</h2>
-
+<h2>I nostri servizi</h2>
 <div class="cards">
 
 <div class="card">
 <h3>⛏️ Minecraft</h3>
-<p>Progetti, build e supporto Minecraft.</p>
+<p>Servizi, configurazioni e supporto per il tuo mondo Minecraft.</p>
 </div>
 
 <div class="card">
-<h3>🤖 Discord</h3>
-<p>Bot, configurazioni e gestione server.</p>
+<h3>💬 Discord</h3>
+<p>Creazione e configurazione di server Discord.</p>
 </div>
 
 <div class="card">
-<h3>🎟️ Assistenza</h3>
-<p>Apri un ticket per ricevere supporto.</p>
-<a class="btn" href="https://discord.com/channels/1577720650817216587/1586113475179188446/1586114129364652104" target="_blank">Apri ticket</a>
+<h3>🛠️ Assistenza</h3>
+<p>Hai bisogno di aiuto? Apri un ticket e contattaci.</p>
+<div class="actions">
+<a class="btn" href="https://discord.com/channels/1577720650817216587/1586113475179188446/1586114129364652104">Apri Ticket</a>
+</div>
 </div>
 
 </div>
@@ -83,95 +86,121 @@ footer{text-align:center;padding:25px;background:#192235;color:#aab4c5}
 
 <section id="recensioni">
 <h2>⭐ Recensioni</h2>
-<p>Hai provato i nostri servizi? Lascia una recensione!</p>
+<p class="muted">Le esperienze condivise dalla nostra community.</p>
 
-<a class="btn"
-href="https://github.com/sasy2-prog/Minecraft-Studios/issues/new?title=%E2%AD%90%E2%AD%90%E2%AD%AD%E2%AD%90%E2%AD%90%20%7C%20Nuova%20recensione"
-target="_blank">
-⭐ Lascia una recensione
+<div style="text-align:center;margin:20px 0">
+<a class="btn" href="https://github.com/sasy2-prog/Minecraft-Studios/issues/new?title=RECENSIONE%20%7C%20%E2%AD%90%E2%AD%90%E2%AD%90%E2%AD%90%E2%AD%90&body=Scrivi%20qui%20la%20tua%20recensione.">
+✍️ Lascia una recensione
 </a>
+</div>
 
-<div id="reviewList">
-<p>Caricamento recensioni...</p>
+<div id="reviews">
+<p class="muted">Caricamento recensioni...</p>
 </div>
 </section>
 
-</main>
-
 <footer>
-<p>© 2026 Minecraft Studios</p>
-<p>Realizzato per la community Minecraft.</p>
+© 2026 Minecraft Studios
 </footer>
 
 <script>
-const lista = document.getElementById("reviewList");
-const repo = "sasy2-prog/Minecraft-Studios";
+const REPO = "sasy2-prog/Minecraft-Studios";
+const REVIEWS = document.getElementById("reviews");
 
-async function mostraRecensioni(){
-  lista.innerHTML = "<p>Caricamento recensioni...</p>";
+async function loadReviews(){
+  REVIEWS.innerHTML = '<p class="muted">Caricamento recensioni...</p>';
 
-  try{
-    const risposta = await fetch(
-      `https://api.github.com/repos/${repo}/issues?state=all&per_page=30`
+  try {
+    let allIssues = [];
+
+    for(let page = 1; page <= 10; page++){
+      const response = await fetch(
+        `https://api.github.com/repos/${REPO}/issues?state=all&per_page=100&page=${page}`,
+        {headers:{"Accept":"application/vnd.github+json"}}
+      );
+
+      if(!response.ok){
+        throw new Error("GitHub API: " + response.status);
+      }
+
+      const issues = await response.json();
+
+      allIssues = allIssues.concat(
+        issues.filter(issue => !issue.pull_request)
+      );
+
+      if(issues.length < 100) break;
+    }
+
+    const reviews = allIssues.filter(issue =>
+      issue.title.toUpperCase().includes("RECENSIONE")
     );
 
-    if(!risposta.ok) throw new Error("Errore GitHub");
-
-    const issues = await risposta.json();
-    const recensioni = issues.filter(i => !i.pull_request);
-
-    lista.innerHTML = "";
-
-    if(recensioni.length === 0){
-      lista.textContent = "Ancora nessuna recensione!";
+    if(reviews.length === 0){
+      REVIEWS.innerHTML =
+        '<p class="muted">Ancora nessuna recensione. Sii il primo!</p>';
       return;
     }
 
-    for(const r of recensioni){
-      const card = document.createElement("div");
+    REVIEWS.innerHTML = "";
+
+    for(const issue of reviews){
+      const card = document.createElement("article");
       card.className = "review";
 
-      const stelle = (r.title.match(/⭐/g) || []).length;
+      const title = document.createElement("h3");
+      title.textContent = issue.title;
 
-      const titolo = document.createElement("strong");
-      titolo.textContent = r.user.login + " — " +
-        (stelle ? "⭐".repeat(Math.min(stelle,5)) : "⭐");
+      const author = document.createElement("small");
+      author.className = "muted";
+      author.textContent = "Di " + issue.user.login;
 
-      const testo = document.createElement("p");
-      testo.textContent = r.body || "Nessun commento.";
+      const body = document.createElement("p");
+      body.textContent = issue.body || "Nessun commento.";
 
-      card.append(titolo,testo);
+      card.append(title, author, body);
 
-      const risposta = await fetch(r.comments_url);
+      const commentsResponse = await fetch(issue.comments_url, {
+        headers:{"Accept":"application/vnd.github+json"}
+      });
 
-      if(risposta.ok){
-        const commenti = await risposta.json();
+      if(commentsResponse.ok){
+        const comments = await commentsResponse.json();
 
-        commenti.forEach(c => {
-          const box = document.createElement("div");
-          box.className = "reply";
+        comments.forEach(comment => {
+          const reply = document.createElement("div");
+          reply.className = "reply";
 
-          const autore = document.createElement("strong");
-          autore.textContent = "↳ " + c.user.login;
+          const name = document.createElement("strong");
+          name.textContent = comment.user.login + " ha risposto:";
 
-          const messaggio = document.createElement("p");
-          messaggio.textContent = c.body;
+          const text = document.createElement("p");
+          text.textContent = comment.body;
 
-          box.append(autore,messaggio);
-          card.appendChild(box);
+          reply.append(name, text);
+          card.appendChild(reply);
         });
       }
 
-      lista.appendChild(card);
+      const link = document.createElement("a");
+      link.className = "btn secondary";
+      link.href = issue.html_url;
+      link.target = "_blank";
+      link.rel = "noopener noreferrer";
+      link.textContent = "Apri recensione su GitHub";
+
+      card.appendChild(link);
+      REVIEWS.appendChild(card);
     }
 
-  }catch(e){
-    lista.textContent =
-      "Non riesco a caricare le recensioni. Riprova più tardi.";
+  } catch(error) {
+    REVIEWS.innerHTML =
+      '<p class="muted">Non è stato possibile caricare le recensioni. Riprova più tardi.</p>';
+    console.error(error);
   }
 }
 
-mostraRecensioni();
+loadReviews();
 </script>
 
 </body>
