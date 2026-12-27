@@ -72,8 +72,10 @@ footer{text-align:center;padding:25px;background:#192235;color:#aab4c5}
 <section id="recensioni">
 <h2>⭐ Recensioni</h2>
 <p>Hai provato i nostri servizi? Lascia una recensione!</p>
+
 <form id="reviewForm">
-<input id="reviewName" placeholder="Il tuo nome" required>
+<input id="reviewName" placeholder="Il tuo nome" maxlength="40" required>
+
 <select id="reviewStars">
 <option value="5">⭐⭐⭐⭐⭐</option>
 <option value="4">⭐⭐⭐⭐</option>
@@ -81,9 +83,12 @@ footer{text-align:center;padding:25px;background:#192235;color:#aab4c5}
 <option value="2">⭐⭐</option>
 <option value="1">⭐</option>
 </select>
-<textarea id="reviewText" placeholder="Scrivi la tua recensione..." required></textarea>
+
+<textarea id="reviewText" placeholder="Scrivi la tua recensione..." maxlength="500" required></textarea>
+
 <button class="btn" type="submit">Invia recensione</button>
 </form>
+
 <div id="reviewList"></div>
 </section>
 </main>
@@ -94,13 +99,21 @@ footer{text-align:center;padding:25px;background:#192235;color:#aab4c5}
 </footer>
 
 <script>
-
-<script>
 const lista = document.getElementById("reviewList");
+const chiave = "recensioni";
 
-function mostraRecensioni() {
+function leggiRecensioni(){
+  try{
+    const dati = JSON.parse(localStorage.getItem(chiave) || "[]");
+    return Array.isArray(dati) ? dati : [];
+  }catch{
+    return [];
+  }
+}
+
+function mostraRecensioni(){
   lista.innerHTML = "";
-  const recensioni = JSON.parse(localStorage.getItem("recensioni") || "[]");
+  const recensioni = leggiRecensioni();
 
   recensioni.forEach(r => {
     const review = document.createElement("div");
@@ -117,66 +130,29 @@ function mostraRecensioni() {
   });
 }
 
-
-<script>
-const lista = document.getElementById("reviewList");
-
-function mostraRecensioni() {
-  lista.innerHTML = "";
-  const recensioni = JSON.parse(localStorage.getItem("recensioni") || "[]");
-
-  recensioni.forEach(r => {
-    const review = document.createElement("div");
-    review.className = "review";
-
-    const titolo = document.createElement("strong");
-    titolo.textContent = r.nome + " — " + "⭐".repeat(r.stelle);
-
-    const testo = document.createElement("p");
-    testo.textContent = r.testo;
-
-    review.append(titolo, testo);
-    lista.appendChild(review);
-  });
-}
-
-document.getElementById("reviewForm").addEventListener("submit", function(e) {
+document.getElementById("reviewForm").addEventListener("submit", function(e){
   e.preventDefault();
 
-  const recensioni = JSON.parse(localStorage.getItem("recensioni") || "[]");
+  const recensioni = leggiRecensioni();
 
   recensioni.unshift({
-    nome: document.getElementById("reviewName").value,
+    nome: document.getElementById("reviewName").value.trim(),
     stelle: Number(document.getElementById("reviewStars").value),
-    testo: document.getElementById("reviewText").value
+    testo: document.getElementById("reviewText").value.trim()
   });
 
-  localStorage.setItem("recensioni", JSON.stringify(recensioni));
+  try{
+    localStorage.setItem(chiave, JSON.stringify(recensioni));
+  }catch{
+    alert("Impossibile salvare la recensione.");
+    return;
+  }
+
   this.reset();
   mostraRecensioni();
 });
 
 mostraRecensioni();
-</script>
-("submit", function(e) {
-  e.preventDefault();
-
-  const recensioni = JSON.parse(localStorage.getItem("recensioni") || "[]");
-
-  recensioni.unshift({
-    nome: document.getElementById("reviewName").value,
-    stelle: Number(document.getElementById("reviewStars").value),
-    testo: document.getElementById("reviewText").value
-  });
-
-  localStorage.setItem("recensioni", JSON.stringify(recensioni));
-  this.reset();
-  mostraRecensioni();
-});
-
-mostraRecensioni();
-</script>
-
 </script>
 
 </body>
