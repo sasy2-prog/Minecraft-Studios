@@ -5,6 +5,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Minecraft Studios</title>
+
 <style>
 *{box-sizing:border-box}
 body{margin:0;background:#101522;color:#fff;font-family:Arial,sans-serif}
@@ -13,7 +14,7 @@ header{background:#192235;padding:18px 5%;display:flex;justify-content:space-bet
 nav{display:flex;gap:15px;align-items:center;flex-wrap:wrap}
 a{color:#fff;text-decoration:none}
 nav a:not(.btn):hover{color:#f5c542}
-.btn{display:inline-block;background:#d5a928;color:#111;padding:11px 15px;border-radius:8px;font-weight:bold}
+.btn{display:inline-block;background:#d5a928;color:#111;padding:11px 15px;border-radius:8px;font-weight:bold;border:0;cursor:pointer}
 .btn:hover{background:#f5c542}
 .hero{text-align:center;padding:75px 20px;background:linear-gradient(135deg,#192235,#263b55)}
 .hero h1{font-size:38px;color:#f5c542}
@@ -23,13 +24,18 @@ h2{color:#f5c542}
 .cards{display:flex;justify-content:center;gap:18px;flex-wrap:wrap}
 .card{background:#1b2639;padding:25px;border-radius:13px;width:250px}
 .card h3{color:#f5c542}
-input,textarea,select{width:100%;max-width:450px;padding:13px;margin:8px 0;border:0;border-radius:8px;background:#26344a;color:white}
-textarea{min-height:100px}
-form{max-width:480px;margin:auto}
-.review{background:#1b2639;padding:15px;margin:12px auto;border-radius:10px;max-width:480px;text-align:left;overflow-wrap:anywhere}
+.review{background:#1b2639;padding:18px;margin:12px auto;border-radius:10px;max-width:550px;text-align:left;overflow-wrap:anywhere}
+.review strong{color:#f5c542}
+.reply{background:#26344a;padding:12px;margin-top:12px;border-radius:8px}
 footer{text-align:center;padding:25px;background:#192235;color:#aab4c5}
+@media(max-width:600px){
+ header{justify-content:center}
+ nav{justify-content:center}
+ .hero h1{font-size:30px}
+}
 </style>
 </head>
+
 <body>
 
 <header>
@@ -44,6 +50,7 @@ footer{text-align:center;padding:25px;background:#192235;color:#aab4c5}
 </header>
 
 <main>
+
 <div class="hero" id="home">
 <h1>MINECRAFT STUDIOS</h1>
 <p>Creatività, progetti e servizi per la community Minecraft.</p>
@@ -52,34 +59,43 @@ footer{text-align:center;padding:25px;background:#192235;color:#aab4c5}
 
 <section id="servizi">
 <h2>🛠️ I nostri servizi</h2>
+
 <div class="cards">
+
 <div class="card">
 <h3>⛏️ Minecraft</h3>
 <p>Progetti, build e supporto Minecraft.</p>
 </div>
+
 <div class="card">
 <h3>🤖 Discord</h3>
 <p>Bot, configurazioni e gestione server.</p>
 </div>
+
 <div class="card">
 <h3>🎟️ Assistenza</h3>
 <p>Apri un ticket per ricevere supporto.</p>
 <a class="btn" href="https://discord.com/channels/1577720650817216587/1586113475179188446/1586114129364652104" target="_blank">Apri ticket</a>
 </div>
+
 </div>
 </section>
 
-
 <section id="recensioni">
 <h2>⭐ Recensioni</h2>
-<p>Leggi le recensioni e lascia il tuo commento!</p>
+<p>Hai provato i nostri servizi? Lascia una recensione!</p>
+
 <a class="btn"
-href="https://github.com/sasy2-prog/Minecraft-Studios/discussions"
+href="https://github.com/sasy2-prog/Minecraft-Studios/issues/new?title=%E2%AD%90%E2%AD%90%E2%AD%AD%E2%AD%90%E2%AD%90%20%7C%20Nuova%20recensione"
 target="_blank">
-💬 Vedi e lascia una recensione
+⭐ Lascia una recensione
 </a>
+
+<div id="reviewList">
+<p>Caricamento recensioni...</p>
+</div>
 </section>
-  
+
 </main>
 
 <footer>
@@ -89,57 +105,71 @@ target="_blank">
 
 <script>
 const lista = document.getElementById("reviewList");
-const chiave = "recensioni";
+const repo = "sasy2-prog/Minecraft-Studios";
 
-function leggiRecensioni(){
-  try{
-    const dati = JSON.parse(localStorage.getItem(chiave) || "[]");
-    return Array.isArray(dati) ? dati : [];
-  }catch{
-    return [];
-  }
-}
-
-function mostraRecensioni(){
-  lista.innerHTML = "";
-  const recensioni = leggiRecensioni();
-
-  recensioni.forEach(r => {
-    const review = document.createElement("div");
-    review.className = "review";
-
-    const titolo = document.createElement("strong");
-    titolo.textContent = r.nome + " — " + "⭐".repeat(r.stelle);
-
-    const testo = document.createElement("p");
-    testo.textContent = r.testo;
-
-    review.append(titolo, testo);
-    lista.appendChild(review);
-  });
-}
-
-document.getElementById("reviewForm").addEventListener("submit", function(e){
-  e.preventDefault();
-
-  const recensioni = leggiRecensioni();
-
-  recensioni.unshift({
-    nome: document.getElementById("reviewName").value.trim(),
-    stelle: Number(document.getElementById("reviewStars").value),
-    testo: document.getElementById("reviewText").value.trim()
-  });
+async function mostraRecensioni(){
+  lista.innerHTML = "<p>Caricamento recensioni...</p>";
 
   try{
-    localStorage.setItem(chiave, JSON.stringify(recensioni));
-  }catch{
-    alert("Impossibile salvare la recensione.");
-    return;
-  }
+    const risposta = await fetch(
+      `https://api.github.com/repos/${repo}/issues?state=all&per_page=30`
+    );
 
-  this.reset();
-  mostraRecensioni();
-});
+    if(!risposta.ok) throw new Error("Errore GitHub");
+
+    const issues = await risposta.json();
+    const recensioni = issues.filter(i => !i.pull_request);
+
+    lista.innerHTML = "";
+
+    if(recensioni.length === 0){
+      lista.textContent = "Ancora nessuna recensione!";
+      return;
+    }
+
+    for(const r of recensioni){
+      const card = document.createElement("div");
+      card.className = "review";
+
+      const stelle = (r.title.match(/⭐/g) || []).length;
+
+      const titolo = document.createElement("strong");
+      titolo.textContent = r.user.login + " — " +
+        (stelle ? "⭐".repeat(Math.min(stelle,5)) : "⭐");
+
+      const testo = document.createElement("p");
+      testo.textContent = r.body || "Nessun commento.";
+
+      card.append(titolo,testo);
+
+      const risposta = await fetch(r.comments_url);
+
+      if(risposta.ok){
+        const commenti = await risposta.json();
+
+        commenti.forEach(c => {
+          const box = document.createElement("div");
+          box.className = "reply";
+
+          const autore = document.createElement("strong");
+          autore.textContent = "↳ " + c.user.login;
+
+          const messaggio = document.createElement("p");
+          messaggio.textContent = c.body;
+
+          box.append(autore,messaggio);
+          card.appendChild(box);
+        });
+      }
+
+      lista.appendChild(card);
+    }
+
+  }catch(e){
+    lista.textContent =
+      "Non riesco a caricare le recensioni. Riprova più tardi.";
+  }
+}
 
 mostraRecensioni();
 </script>
