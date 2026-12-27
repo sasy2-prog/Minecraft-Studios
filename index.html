@@ -118,5 +118,44 @@ document.getElementById('nome').value='';
 document.getElementById('commento').value='';
 }
 </script>
+
+<section id="recensioni" style="padding:30px;text-align:center;background:#151b2b;color:white;border-radius:15px;margin:20px;">
+  <h2>⭐ Recensioni</h2>
+  <p>Lascia la tua recensione su Minecraft Studios!</p>
+
+  <form onsubmit="inviaRecensione(event)">
+    <input id="nomeRecensione" placeholder="Il tuo nome" required style="padding:12px;margin:8px;border-radius:8px;">
+    <br>
+    <select id="stelleRecensione" style="padding:12px;margin:8px;">
+      <option value="5">⭐⭐⭐⭐⭐</option>
+      <option value="4">⭐⭐⭐⭐</option>
+      <option value="3">⭐⭐⭐</option>
+      <option value="2">⭐⭐</option>
+      <option value="1">⭐</option>
+    </select>
+    <br>
+    <textarea id="testoRecensione" placeholder="Scrivi la recensione..." required style="padding:12px;margin:8px;border-radius:8px;"></textarea>
+    <br>
+    <button type="submit" class="btn">Invia recensione</button>
+  </form>
+
+  <div id="listaRecensioni"></div>
+</section>
+
+<script>
+function inviaRecensione(event) {
+  event.preventDefault();
+
+  const nome = document.getElementById("nomeRecensione").value;
+  const stelle = document.getElementById("stelleRecensione").value;
+  const testo = document.getElementById("testoRecensione").value;
+
+  const recensione = document.createElement("p");
+  recensione.textContent = nome + " — " + "⭐".repeat(Number(stelle)) + " — " + testo;
+
+  document.getElementById("listaRecensioni").appendChild(recensione);
+  event.target.reset();
+}
+</script>
 </body>
 </html>
