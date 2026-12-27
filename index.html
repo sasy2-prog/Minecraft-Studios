@@ -3,153 +3,114 @@
 <html lang="it">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Minecraft Studios</title>
 <style>
 *{box-sizing:border-box}
-body{margin:0;background:#090e1b;color:#f4f5fa;font-family:Arial,sans-serif}
-header{padding:22px 6%;display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid #252c40}
-.logo{font-size:21px;font-weight:900;color:#f6d33c}
-nav a{color:#c5cada;text-decoration:none;margin-left:14px;font-size:13px}
-main{max-width:950px;margin:auto;padding:35px 20px}
-.hero{padding:45px 25px;background:linear-gradient(130deg,#18233c,#10182a);border:1px solid #303b54;border-radius:16px}
-h1{font-size:38px;margin:0 0 12px}
-.gold{color:#f6d33c}
-p{color:#aab5ca;line-height:1.6}
-.btn{display:inline-block;background:#f6d33c;color:#101522;padding:13px 20px;border-radius:7px;text-decoration:none;font-weight:bold;margin:10px 5px 0 0;border:0;cursor:pointer}
-.btn2{background:#202b42;color:white}
-section{margin-top:35px}
-h2{font-size:22px}
-.grid{display:grid;grid-template-columns:repeat(2,1fr);gap:14px}
-.card{background:#141e32;border:1px solid #293650;padding:20px;border-radius:12px}
-.card h3{margin-top:0}
-.social{display:flex;flex-wrap:wrap;gap:10px}
-.social a{background:#202b42;color:white;padding:12px 16px;border-radius:8px;text-decoration:none}
-input,textarea{width:100%;padding:13px;margin:7px 0;background:#0d1628;border:1px solid #34415b;border-radius:7px;color:white}
-footer{text-align:center;padding:30px;color:#79859d;border-top:1px solid #252c40;margin-top:45px}
-@media(max-width:550px){.grid{grid-template-columns:1fr}nav a{margin-left:7px;font-size:11px}h1{font-size:30px}}
+body{margin:0;background:#101522;color:#fff;font-family:Arial,sans-serif}
+header{background:#192235;padding:18px 5%;display:flex;justify-content:space-between;align-items:center;gap:15px;flex-wrap:wrap;border-bottom:2px solid #d5a928}
+.logo{font-size:21px;font-weight:bold;color:#f5c542}
+nav{display:flex;gap:15px;align-items:center;flex-wrap:wrap}
+a{color:#fff;text-decoration:none}
+nav a:not(.btn):hover{color:#f5c542}
+.btn{display:inline-block;background:#d5a928;color:#111;padding:11px 15px;border-radius:8px;font-weight:bold}
+.btn:hover{background:#f5c542}
+.hero{text-align:center;padding:75px 20px;background:linear-gradient(135deg,#192235,#263b55)}
+.hero h1{font-size:38px;color:#f5c542}
+.hero p{color:#d1d8e5;font-size:17px}
+section{padding:45px 7%;text-align:center}
+h2{color:#f5c542}
+.cards{display:flex;justify-content:center;gap:18px;flex-wrap:wrap}
+.card{background:#1b2639;padding:25px;border-radius:13px;width:250px}
+.card h3{color:#f5c542}
+input,textarea,select{width:100%;max-width:450px;padding:13px;margin:8px 0;border:0;border-radius:8px;background:#26344a;color:white}
+textarea{min-height:100px}
+form{max-width:480px;margin:auto}
+.review{background:#1b2639;padding:15px;margin:12px auto;border-radius:10px;max-width:480px;text-align:left;overflow-wrap:anywhere}
+footer{text-align:center;padding:25px;background:#192235;color:#aab4c5}
 </style>
 </head>
-<a href="#home">Home</a>
-  <a href="#servizi">Servizi</a>
-  <a href="#recensioni">Recensioni</a>
-  <a class="btn" href="https://discord.gg/vCQdf3wacC" target="_blank">💬 Discord</a>
+<body>
 
-</nav>
-  
+<header>
+<div class="logo">⛏ MINECRAFT STUDIOS</div>
+<nav>
 <a href="#home">Home</a>
 <a href="#servizi">Servizi</a>
 <a href="#recensioni">Recensioni</a>
-<a class="btn" href="https://discord.gg/vCQdf3wacC" target="_blank">Entra nel Discord</a>
-<a href="#home">Home</a>
-<a href="#servizi">Servizi</a>
-<a href="#recensioni">Recensioni</a>
-  <a class="btn" href="#login">Accedi con Discord</a>
+<a class="btn" href="https://discord.gg/vCQdf3wacC" target="_blank">💬 Discord</a>
+<a class="btn" href="https://discord.com/login" target="_blank">🔐 Accedi</a>
+<a class="btn" href="https://discord.gg/xPD3xC9CAU" target="_blank">🎫 Ticket</a>
 </nav>
 </header>
 
 <main>
 <div class="hero" id="home">
-<p class="gold">✦ BENVENUTO NEL NOSTRO STUDIO</p>
-<h1>Minecraft <span class="gold">Studios.</span></h1>
+<h1>MINECRAFT STUDIOS</h1>
 <p>Creatività, progetti e servizi per la community Minecraft.</p>
-<a class="btn" href="#ticket">Apri un ticket →</a>
-<a class="btn btn2" href="#servizi">Scopri di più</a>
+<a class="btn" href="#servizi">Scopri i servizi</a>
 </div>
-
-<section>
-<h2>◆ I nostri social</h2>
-<div class="social">
-<a href="https://tiktok.com/@_yapalvin" target="_blank">♪ TikTok</a>
-<a href="https://youtube.com/@sassyyyywolf" target="_blank">▶ YouTube</a>
-<a href="https://discord.gg/vCQdf3wacC" target="_blank">◈ Discord</a>
-</div>
-</section>
 
 <section id="servizi">
-<h2>◆ I nostri servizi</h2>
-<div class="grid">
-<div class="card"><h3>🎨 Build</h3><p>Descrizione dei servizi di costruzione Minecraft.</p></div>
-<div class="card"><h3>🤖 Bot Discord</h3><p>Creazione e configurazione di bot Discord.</p></div>
-<div class="card"><h3>⚙️ Configurazioni</h3><p>Configurazioni e personalizzazioni per i tuoi progetti.</p></div>
-<div class="card"><h3>💻 Sviluppo</h3><p>Soluzioni e progetti personalizzati.</p></div>
-</div>
-</section>
-
-<section id="ticket">
-<h2>◆ Assistenza</h2>
+<h2>🛠️ I nostri servizi</h2>
+<div class="cards">
 <div class="card">
-<h3>Hai bisogno di aiuto?</h3>
-<p>Apri un ticket e contatta il nostro staff su Discord.</p>
-<a class="btn" href="https://discord.com/" target="_blank">Apri ticket su Discord</a>
+<h3>⛏️ Minecraft</h3>
+<p>Progetti, build e supporto Minecraft.</p>
+</div>
+<div class="card">
+<h3>🤖 Discord</h3>
+<p>Bot, configurazioni e gestione server.</p>
+</div>
+<div class="card">
+<h3>🎫 Assistenza</h3>
+<p>Apri un ticket per ricevere supporto.</p>
+<a class="btn" href="https://discord.gg/xPD3xC9CAU" target="_blank">Apri ticket</a>
+</div>
 </div>
 </section>
 
 <section id="recensioni">
-
-</div>
+<h2>⭐ Recensioni</h2>
+<p>Hai provato i nostri servizi? Lascia una recensione!</p>
+<form id="reviewForm">
+<input id="reviewName" placeholder="Il tuo nome" required>
+<select id="reviewStars">
+<option value="5">⭐⭐⭐⭐⭐</option>
+<option value="4">⭐⭐⭐⭐</option>
+<option value="3">⭐⭐⭐</option>
+<option value="2">⭐⭐</option>
+<option value="1">⭐</option>
+</select>
+<textarea id="reviewText" placeholder="Scrivi la tua recensione..." required></textarea>
+<button class="btn" type="submit">Invia recensione</button>
+</form>
+<div id="reviewList"></div>
 </section>
 </main>
 
 <footer>
-MINECRAFT STUDIOS © 2026<br>
-Tutti i diritti riservati.
+<p>© 2026 Minecraft Studios</p>
+<p>Realizzato per la community Minecraft.</p>
 </footer>
-Blacklist:
-  domenick_17
-  valeriooo16
-  fresaayo
-<script>
-function recensione(){
-let n=document.getElementById('nome').value.trim();
-let c=document.getElementById('commento').value.trim();
-let s=document.getElementById('stelle').value;
-if(!n||!c){alert('Compila tutti i campi!');return;}
-let r=document.createElement('p');
-r.textContent=n+' · '+'★'.repeat(s)+' · '+c;
-document.getElementById('risultato').appendChild(r);
-document.getElementById('nome').value='';
-document.getElementById('commento').value='';
-}
-</script>
-
-<section id="recensioni" style="padding:30px;text-align:center;background:#151b2b;color:white;border-radius:15px;margin:20px;">
-  <h2>⭐ Recensioni</h2>
-  <p>Lascia la tua recensione su Minecraft Studios!</p>
-
-  <form onsubmit="inviaRecensione(event)">
-    <input id="nomeRecensione" placeholder="Il tuo nome" required style="padding:12px;margin:8px;border-radius:8px;">
-    <br>
-    <select id="stelleRecensione" style="padding:12px;margin:8px;">
-      <option value="5">⭐⭐⭐⭐⭐</option>
-      <option value="4">⭐⭐⭐⭐</option>
-      <option value="3">⭐⭐⭐</option>
-      <option value="2">⭐⭐</option>
-      <option value="1">⭐</option>
-    </select>
-    <br>
-    <textarea id="testoRecensione" placeholder="Scrivi la recensione..." required style="padding:12px;margin:8px;border-radius:8px;"></textarea>
-    <br>
-    <button type="submit" class="btn">Invia recensione</button>
-  </form>
-
-  <div id="listaRecensioni"></div>
-</section>
 
 <script>
-function inviaRecensione(event) {
-  event.preventDefault();
-
-  const nome = document.getElementById("nomeRecensione").value;
-  const stelle = document.getElementById("stelleRecensione").value;
-  const testo = document.getElementById("testoRecensione").value;
-
-  const recensione = document.createElement("p");
-  recensione.textContent = nome + " — " + "⭐".repeat(Number(stelle)) + " — " + testo;
-
-  document.getElementById("listaRecensioni").appendChild(recensione);
-  event.target.reset();
-}
+document.getElementById("reviewForm").addEventListener("submit",function(e){
+e.preventDefault();
+const name=document.getElementById("reviewName").value;
+const stars=document.getElementById("reviewStars").value;
+const message=document.getElementById("reviewText").value;
+const review=document.createElement("div");
+review.className="review";
+const title=document.createElement("strong");
+title.textContent=name+" — "+"⭐".repeat(Number(stars));
+const content=document.createElement("p");
+content.textContent=message;
+review.append(title,content);
+document.getElementById("reviewList").prepend(review);
+this.reset();
+});
 </script>
+
 </body>
 </html>
