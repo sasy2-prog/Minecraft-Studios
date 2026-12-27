@@ -94,21 +94,89 @@ footer{text-align:center;padding:25px;background:#192235;color:#aab4c5}
 </footer>
 
 <script>
-document.getElementById("reviewForm").addEventListener("submit",function(e){
-e.preventDefault();
-const name=document.getElementById("reviewName").value;
-const stars=document.getElementById("reviewStars").value;
-const message=document.getElementById("reviewText").value;
-const review=document.createElement("div");
-review.className="review";
-const title=document.createElement("strong");
-title.textContent=name+" — "+"⭐".repeat(Number(stars));
-const content=document.createElement("p");
-content.textContent=message;
-review.append(title,content);
-document.getElementById("reviewList").prepend(review);
-this.reset();
+
+<script>
+const lista = document.getElementById("reviewList");
+
+function mostraRecensioni() {
+  lista.innerHTML = "";
+  const recensioni = JSON.parse(localStorage.getItem("recensioni") || "[]");
+
+  recensioni.forEach(r => {
+    const review = document.createElement("div");
+    review.className = "review";
+
+    const titolo = document.createElement("strong");
+    titolo.textContent = r.nome + " — " + "⭐".repeat(r.stelle);
+
+    const testo = document.createElement("p");
+    testo.textContent = r.testo;
+
+    review.append(titolo, testo);
+    lista.appendChild(review);
+  });
+}
+
+
+<script>
+const lista = document.getElementById("reviewList");
+
+function mostraRecensioni() {
+  lista.innerHTML = "";
+  const recensioni = JSON.parse(localStorage.getItem("recensioni") || "[]");
+
+  recensioni.forEach(r => {
+    const review = document.createElement("div");
+    review.className = "review";
+
+    const titolo = document.createElement("strong");
+    titolo.textContent = r.nome + " — " + "⭐".repeat(r.stelle);
+
+    const testo = document.createElement("p");
+    testo.textContent = r.testo;
+
+    review.append(titolo, testo);
+    lista.appendChild(review);
+  });
+}
+
+document.getElementById("reviewForm").addEventListener("submit", function(e) {
+  e.preventDefault();
+
+  const recensioni = JSON.parse(localStorage.getItem("recensioni") || "[]");
+
+  recensioni.unshift({
+    nome: document.getElementById("reviewName").value,
+    stelle: Number(document.getElementById("reviewStars").value),
+    testo: document.getElementById("reviewText").value
+  });
+
+  localStorage.setItem("recensioni", JSON.stringify(recensioni));
+  this.reset();
+  mostraRecensioni();
 });
+
+mostraRecensioni();
+</script>
+("submit", function(e) {
+  e.preventDefault();
+
+  const recensioni = JSON.parse(localStorage.getItem("recensioni") || "[]");
+
+  recensioni.unshift({
+    nome: document.getElementById("reviewName").value,
+    stelle: Number(document.getElementById("reviewStars").value),
+    testo: document.getElementById("reviewText").value
+  });
+
+  localStorage.setItem("recensioni", JSON.stringify(recensioni));
+  this.reset();
+  mostraRecensioni();
+});
+
+mostraRecensioni();
+</script>
+
 </script>
 
 </body>
